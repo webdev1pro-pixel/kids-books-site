@@ -124,6 +124,13 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
       <input type="file" id="czPhoto" accept="image/*">
       <img id="czPhotoPreview" alt="معاينة صورة طفلك">
       <p class="note">الصورة بتظهر عندك للمعاينة بس ومش بتترفع على الموقع. بعد ما تبعت الطلب على واتساب، ابعت الصورة في نفس المحادثة، وبتستخدم في كتاب طفلك بس ومش بتتنشر.</p></div>
+    <div id="czPrice" style="background:#fff7ec;border:2px solid #ffd9ae;border-radius:14px;padding:14px;text-align:center">
+      <div id="czTotal" style="font-size:1.6rem;font-weight:800"></div>
+      <div id="czBreak" class="note"></div>
+      <div class="note">السعر شامل الشحن · الدفع مسبق قبل التجهيز · معاينة PDF كاملة قبل الطباعة</div>
+    </div>
+    <label style="font-weight:400"><input type="checkbox" id="czPdf"> أضف نسخة PDF للاحتفاظ بيها (+50 ج.م)</label>
+    <label style="font-weight:400" id="czSecondWrap"><input type="checkbox" id="czSecond"> نسخة تانية من نفس الكتاب (وفّر 99 ج.م)</label>
     <a id="czSend" href="#" target="_blank" rel="noopener">ابعت اختياري على واتساب</a>
   </div>
   <script>
@@ -134,12 +141,28 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
     var name=document.getElementById('czName'),age=document.getElementById('czAge'),photo=document.getElementById('czPhoto');
     photo.addEventListener('change',function(){var f=photo.files[0];if(!f)return;var img=document.getElementById('czPhotoPreview');img.src=URL.createObjectURL(f);img.style.display='block';upd();});
     [pages,name,age].forEach(function(el){el.addEventListener('input',upd);});
+    var PRICING={'صفحات تلوين':{base:149,extra:5},'قصة باسم وصورة طفلي':{base:279,extra:8},'قصة وصفحات تلوين مع بعض':{base:329,extra:10}};
+    var pdf=document.getElementById('czPdf'),second=document.getElementById('czSecond');
+    [pdf,second].forEach(function(el){el.addEventListener('change',upd);});
     function upd(){out.textContent=pages.value;
+      var pr=PRICING[type()],n=Number(pages.value),extraPages=n-8;
+      var total=pr.base+extraPages*pr.extra;
+      var breakTxt=pr.base+' ج.م أساسي (أول 8 صفحات والشحن) + '+extraPages+' صفحة إضافية × '+pr.extra+' ج.م';
+      var addons=[];
+      if(pdf.checked){total+=50;addons.push('نسخة PDF للاحتفاظ بيها +50 ج.م');}
+      var isCombo=type()==='قصة وصفحات تلوين مع بعض';
+      document.getElementById('czSecondWrap').style.display=isCombo?'block':'none';
+      if(isCombo&&second.checked){total=total*2-99-(pdf.checked?50:0);addons.push('نسخة تانية من نفس الكتاب (خصم 99 ج.م)');}
+      document.getElementById('czTotal').textContent=total+' ج.م شامل الشحن';
+      document.getElementById('czBreak').textContent=breakTxt+(addons.length?' · '+addons.join(' · '):'');
       var lines=['عايز أصمم قصة لطفلي من متجر حكايات فلفل:','نوع القصة: '+cat(),'شكل الكتاب: '+type(),'عدد الصفحات: '+pages.value];
       if(name.value.trim())lines.push('اسم طفلي: '+name.value.trim());
       if(age.value)lines.push('سن طفلي: '+age.value+' سنين');
+      lines.push('الحساب: '+breakTxt);
+      if(addons.length)lines.push('إضافات: '+addons.join('، '));
+      lines.push('الإجمالي: '+total+' ج.م شامل الشحن');
       lines.push(photo.files.length?'هبعت صورة طفلي هنا في المحادثة':'من غير صورة');
-      lines.push('عارف إن الدفع مسبق قبل التجهيز، وعايز أعرف السعر النهائي.');
+      lines.push('عارف إن الدفع مسبق قبل التجهيز، وإن معاينة PDF هتوصلني قبل الطباعة.');
       document.getElementById('czSend').href='https://wa.me/201552316270?text='+encodeURIComponent(lines.join('\n'));}
     upd();
   })();
