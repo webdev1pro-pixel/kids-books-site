@@ -124,7 +124,8 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
         #czCover{position:absolute;inset:0;background:linear-gradient(160deg,#1b2a6b,#3b2a7a 55%,#7a3b8f);border-radius:6px 14px 14px 6px;box-shadow:6px 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px;z-index:3;transition:transform .4s}
         #czCover .t{font-size:1.25rem;font-weight:800;line-height:1.4}
         #czCover .n{margin-top:8px;background:rgba(255,255,255,.25);padding:4px 14px;border-radius:999px;font-weight:700}
-        .czPage{position:absolute;top:4px;bottom:4px;left:6px;right:-4px;background:#fffdf6;border:1px solid #eadfc9;border-radius:4px 10px 10px 4px;transition:transform .35s,opacity .35s}
+        @keyframes czFlip{0%{transform:translateX(var(--tx)) rotateY(0)}50%{transform:translateX(calc(var(--tx) + 30px)) rotateY(-70deg)}100%{transform:translateX(var(--tx)) rotateY(0)}}
+        .czPage{transform-origin:left center;position:absolute;top:4px;bottom:4px;left:6px;right:-4px;background:#fffdf6;border:1px solid #eadfc9;border-radius:4px 10px 10px 4px;transition:transform .35s,opacity .35s}
       </style>
       <div id="czBook"><div id="czPagesVisual"></div><div id="czCover"><svg width="110" height="110" viewBox="0 0 110 110" aria-label="طفلة رائدة فضاء">
         <circle cx="88" cy="18" r="2.5" fill="#ffe27a"/><circle cx="16" cy="30" r="2" fill="#fff"/><circle cx="96" cy="52" r="2" fill="#fff"/><circle cx="12" cy="70" r="2.5" fill="#ffe27a"/>
@@ -175,11 +176,11 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
       if(isCombo&&second.checked){total=total*2-99-(pdf.checked?50:0);addons.push('نسخة تانية من نفس الكتاب (خصم 99 ج.م)');}
       document.getElementById('czTotal').textContent=total+' ج.م شامل الشحن';
       var vis=document.getElementById('czPagesVisual');vis.innerHTML='';
-      for(var i=0;i<n;i++){var pg=document.createElement('div');pg.className='czPage';pg.style.transform='translateX('+(i*1.6)+'px)';pg.style.zIndex=String(2-i);vis.appendChild(pg);}
+      for(var i=0;i<n;i++){var pg=document.createElement('div');pg.className='czPage';pg.style.setProperty('--tx',(i*1.6)+'px');pg.style.transform='translateX('+(i*1.6)+'px)';if(window._czPrev!==undefined&&n>window._czPrev&&i===n-1){pg.style.animation='czFlip .6s ease';}pg.style.zIndex=String(2-i);vis.appendChild(pg);}
       document.getElementById('czCover').style.transform='translateX('+(n*1.6+4)+'px)';
       document.getElementById('czCoverTitle').textContent=name.value.trim()?('مغامرات '+name.value.trim()+' بالفضاء'):'مغامرات ياسمينة بالفضاء';
       document.getElementById('czCoverName').textContent=name.value.trim()?('بطولة '+name.value.trim()):'بطولة ياسمينة';
-      document.getElementById('czCoverPages').textContent=n+' صفحة · '+type();
+      document.getElementById('czCoverPages').textContent=n+' صفحة · '+type();window._czPrev=n;
       document.getElementById('czBreak').textContent=breakTxt+(addons.length?' · '+addons.join(' · '):'');
       var lines=['عايز أصمم قصة لطفلي من متجر حكايات فلفل:','نوع القصة: '+cat(),'شكل الكتاب: '+type(),'عدد الصفحات: '+pages.value];
       if(name.value.trim())lines.push('اسم طفلي: '+name.value.trim());
