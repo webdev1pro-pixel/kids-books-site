@@ -121,26 +121,13 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
     <div id="czBookWrap" style="text-align:center;padding:10px 0">
       <style>
         #czBook{position:relative;width:190px;height:240px;margin:0 auto;perspective:600px}
-        #czCover{position:absolute;inset:0;background:linear-gradient(160deg,#1b2a6b,#3b2a7a 55%,#7a3b8f);border-radius:6px 14px 14px 6px;box-shadow:6px 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px;z-index:3;transition:transform .4s}
+        #czCover{position:absolute;inset:0;overflow:hidden;justify-content:flex-end;background:linear-gradient(160deg,#1b2a6b,#3b2a7a 55%,#7a3b8f);border-radius:6px 14px 14px 6px;box-shadow:6px 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px;z-index:3;transition:transform .4s}
         #czCover .t{font-size:1.25rem;font-weight:800;line-height:1.4}
         #czCover .n{margin-top:8px;background:rgba(255,255,255,.25);padding:4px 14px;border-radius:999px;font-weight:700}
         @keyframes czFlip{0%{transform:translateX(var(--tx)) rotateY(0)}50%{transform:translateX(calc(var(--tx) + 30px)) rotateY(-70deg)}100%{transform:translateX(var(--tx)) rotateY(0)}}
         .czPage{transform-origin:left center;position:absolute;top:4px;bottom:4px;left:6px;right:-4px;background:#fffdf6;border:1px solid #eadfc9;border-radius:4px 10px 10px 4px;transition:transform .35s,opacity .35s}
       </style>
-      <div id="czBook"><div id="czPagesVisual"></div><div id="czCover"><svg width="110" height="110" viewBox="0 0 110 110" aria-label="طفلة رائدة فضاء">
-        <circle cx="88" cy="18" r="2.5" fill="#ffe27a"/><circle cx="16" cy="30" r="2" fill="#fff"/><circle cx="96" cy="52" r="2" fill="#fff"/><circle cx="12" cy="70" r="2.5" fill="#ffe27a"/>
-        <circle cx="55" cy="42" r="27" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="3"/>
-        <circle cx="55" cy="44" r="17" fill="#ffd9b3"/>
-        <path d="M38 42a17 17 0 0 1 34 0l0-4a17 13 0 0 0-34 0z" fill="#4a2c14"/>
-        <circle cx="49" cy="45" r="2.2" fill="#333"/><circle cx="61" cy="45" r="2.2" fill="#333"/>
-        <path d="M49 53q6 5 12 0" stroke="#c2543a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <circle cx="43" cy="51" r="3" fill="#ffb3a0" opacity=".8"/><circle cx="67" cy="51" r="3" fill="#ffb3a0" opacity=".8"/>
-        <path d="M40 78q15-12 30 0l4 24H36z" fill="#fff"/>
-        <rect x="48" y="80" width="14" height="10" rx="2" fill="#ff8a3d"/>
-        <circle cx="52" cy="85" r="1.8" fill="#fff"/><circle cx="58" cy="85" r="1.8" fill="#25d366"/>
-        <path d="M40 82q-12 6-14 16" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <path d="M70 82q12-8 18-4" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
-      </svg><div class="t" id="czCoverTitle">مغامرات ياسمينة بالفضاء</div><div class="n" id="czCoverName">بطولة ياسمينة</div><div style="margin-top:8px;font-size:.9rem" id="czCoverPages">20 صفحة</div></div></div></div>
+      <div id="czBook"><div id="czPagesVisual"></div><div id="czCover"><img src="yasmina-cover.jpg" alt="ياسمينة وفلفل في الفضاء" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px 14px 14px 6px"><div class="t" id="czCoverTitle" style="position:relative;text-shadow:0 2px 8px rgba(0,0,0,.7)">مغامرات ياسمينة بالفضاء</div><div class="n" id="czCoverName">بطولة ياسمينة</div><div style="margin-top:8px;font-size:.9rem" id="czCoverPages">20 صفحة</div></div></div></div>
       <p class="note" id="czBookNote">كل ما تزود صفحة، هتشوفها بتتضاف للكتاب</p>
     </div>
     <div><label for="czName">اسم طفلك</label><input type="text" id="czName" placeholder="مثال: يوسف"></div>
