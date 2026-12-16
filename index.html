@@ -84,12 +84,68 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
   <nav class="topnav" id="top">
     <a class="active" href="#top" aria-current="page">متجرنا</a>
     <a href="#books">الكتب</a>
-    <a href="#made">بالطلب</a>
+    <a href="#made">بالطلب</a><a href="#custom">صمّم قصتك</a>
   </nav>
   <header><div class="brand">حكايات فلفل<span>كتب أطفال مصرية</span></div></header>
   <h1 class="slogan">حِكاية مُسلّية تُوسّع مدارك طفلك</h1>
   <p class="promise">سلسلة حكايات للأطفال: مشكلة سلوك واحدة، وحل بييجي من مسؤولية بيسلمها الكبير للطفل — مش من عقاب.</p>
-  <section class="quality" id="faq">
+  <section class="quality" id="custom">
+  <h2>صمّم قصة طفلك بنفسك</h2>
+  <p>اختار نوع القصة وعدد الصفحات، ولو عايز طفلك يبقى بطلها اكتب اسمه وارفع صورته، وبعدين ابعتلنا اختيارك على واتساب. الدفع مسبق قبل التجهيز، وبنبعتلك معاينة PDF كاملة توافق عليها قبل الطباعة.</p>
+  <style>
+    #custom .cz{display:grid;gap:14px;margin-top:14px}
+    #custom label{font-weight:700;display:block;margin-bottom:6px}
+    #custom select,#custom input[type=text],#custom input[type=number]{width:100%;padding:12px;border:2px solid #e5d9c8;border-radius:12px;font:inherit;background:#fff}
+    #custom .opts{display:flex;flex-wrap:wrap;gap:8px}
+    #custom .opts button{padding:10px 16px;border:2px solid #e5d9c8;border-radius:999px;background:#fff;font:inherit;cursor:pointer}
+    #custom .opts button.on{background:#ff8a3d;border-color:#ff8a3d;color:#fff;font-weight:700}
+    #custom input[type=range]{width:100%}
+    #czPhotoPreview{max-width:160px;border-radius:14px;display:none;margin-top:8px}
+    #czSend{display:block;text-align:center;background:#25d366;color:#fff;font-weight:800;padding:14px;border-radius:14px;text-decoration:none;font-size:1.05rem}
+    #custom .note{font-size:.9rem;opacity:.85}
+  </style>
+  <div class="cz">
+    <div><label>نوع القصة</label><div class="opts" id="czCat">
+      <button type="button" data-v="مغامرات" class="on">مغامرات</button>
+      <button type="button" data-v="قصص مسلية">قصص مسلية</button>
+      <button type="button" data-v="تعليمية وسلوكية">تعليمية وسلوكية</button>
+      <button type="button" data-v="رسومات تلوين">رسومات تلوين</button>
+    </div></div>
+    <div><label>شكل الكتاب</label><div class="opts" id="czType">
+      <button type="button" data-v="قصة باسم وصورة طفلي" class="on">قصة باسم وصورة طفلي</button>
+      <button type="button" data-v="صفحات تلوين">صفحات تلوين</button>
+      <button type="button" data-v="قصة وصفحات تلوين مع بعض">قصة وتلوين مع بعض</button>
+    </div></div>
+    <div><label>عدد الصفحات: <span id="czPagesOut">20</span> صفحة (لحد 25)</label>
+      <input type="range" id="czPages" min="8" max="25" step="1" value="20"></div>
+    <div><label for="czName">اسم طفلك</label><input type="text" id="czName" placeholder="مثال: يوسف"></div>
+    <div><label for="czAge">سن طفلك</label><input type="number" id="czAge" min="2" max="12" placeholder="مثال: 6"></div>
+    <div><label for="czPhoto">صورة طفلك (اختياري)</label>
+      <input type="file" id="czPhoto" accept="image/*">
+      <img id="czPhotoPreview" alt="معاينة صورة طفلك">
+      <p class="note">الصورة بتظهر عندك للمعاينة بس ومش بتترفع على الموقع. بعد ما تبعت الطلب على واتساب، ابعت الصورة في نفس المحادثة، وبتستخدم في كتاب طفلك بس ومش بتتنشر.</p></div>
+    <a id="czSend" href="#" target="_blank" rel="noopener">ابعت اختياري على واتساب</a>
+  </div>
+  <script>
+  (function(){
+    function pick(id){var box=document.getElementById(id);box.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;[].forEach.call(box.children,function(b){b.classList.remove('on')});e.target.classList.add('on');upd();});return function(){return box.querySelector('.on').dataset.v;};}
+    var cat=pick('czCat'),type=pick('czType');
+    var pages=document.getElementById('czPages'),out=document.getElementById('czPagesOut');
+    var name=document.getElementById('czName'),age=document.getElementById('czAge'),photo=document.getElementById('czPhoto');
+    photo.addEventListener('change',function(){var f=photo.files[0];if(!f)return;var img=document.getElementById('czPhotoPreview');img.src=URL.createObjectURL(f);img.style.display='block';upd();});
+    [pages,name,age].forEach(function(el){el.addEventListener('input',upd);});
+    function upd(){out.textContent=pages.value;
+      var lines=['عايز أصمم قصة لطفلي من متجر حكايات فلفل:','نوع القصة: '+cat(),'شكل الكتاب: '+type(),'عدد الصفحات: '+pages.value];
+      if(name.value.trim())lines.push('اسم طفلي: '+name.value.trim());
+      if(age.value)lines.push('سن طفلي: '+age.value+' سنين');
+      lines.push(photo.files.length?'هبعت صورة طفلي هنا في المحادثة':'من غير صورة');
+      lines.push('عارف إن الدفع مسبق قبل التجهيز، وعايز أعرف السعر النهائي.');
+      document.getElementById('czSend').href='https://wa.me/201552316270?text='+encodeURIComponent(lines.join('\n'));}
+    upd();
+  })();
+  </script>
+</section>
+<section class="quality" id="faq">
     <h2>أسئلة بتتسأل كتير</h2>
     <ul class="why">
       <li><strong>الشحن بكام؟</strong> 45 ج.م لكتاب واحد ويُدفع مسبقًا، ومجاني لو طلبت كتابين أو أكتر من الكتب الجاهزة. منتجات «بالطلب» أسعارها شاملة الشحن ودفعها مسبق قبل التجهيز.</li>
