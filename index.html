@@ -118,6 +118,17 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
     </div></div>
     <div><label>عدد الصفحات: <span id="czPagesOut">20</span> صفحة (لحد 25)</label>
       <input type="range" id="czPages" min="8" max="25" step="1" value="20"></div>
+    <div id="czBookWrap" style="text-align:center;padding:10px 0">
+      <style>
+        #czBook{position:relative;width:190px;height:240px;margin:0 auto;perspective:600px}
+        #czCover{position:absolute;inset:0;background:linear-gradient(145deg,#ff8a3d,#ff6b35);border-radius:6px 14px 14px 6px;box-shadow:6px 8px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:14px;z-index:3;transition:transform .4s}
+        #czCover .t{font-size:1.25rem;font-weight:800;line-height:1.4}
+        #czCover .n{margin-top:8px;background:rgba(255,255,255,.25);padding:4px 14px;border-radius:999px;font-weight:700}
+        .czPage{position:absolute;top:4px;bottom:4px;left:6px;right:-4px;background:#fffdf6;border:1px solid #eadfc9;border-radius:4px 10px 10px 4px;transition:transform .35s,opacity .35s}
+      </style>
+      <div id="czBook"><div id="czPagesVisual"></div><div id="czCover"><div class="t" id="czCoverTitle">مغامرات</div><div class="n" id="czCoverName">بطل القصة</div><div style="margin-top:10px;font-size:.9rem" id="czCoverPages">20 صفحة</div></div></div>
+      <p class="note" id="czBookNote">كل ما تزود صفحة، هتشوفها بتتضاف للكتاب</p>
+    </div>
     <div><label for="czName">اسم طفلك</label><input type="text" id="czName" placeholder="مثال: يوسف"></div>
     <div><label for="czAge">سن طفلك</label><input type="number" id="czAge" min="2" max="12" placeholder="مثال: 6"></div>
     <div><label for="czPhoto">صورة طفلك (اختياري)</label>
@@ -138,9 +149,8 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
     function pick(id){var box=document.getElementById(id);box.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;[].forEach.call(box.children,function(b){b.classList.remove('on')});e.target.classList.add('on');upd();});return function(){return box.querySelector('.on').dataset.v;};}
     var cat=pick('czCat'),type=pick('czType');
     var pages=document.getElementById('czPages'),out=document.getElementById('czPagesOut');
-    var name=document.getElementById('czName'),age=document.getElementById('czAge'),photo=document.getElementById('czPhoto');
-    photo.addEventListener('change',function(){var f=photo.files[0];if(!f)return;var img=document.getElementById('czPhotoPreview');img.src=URL.createObjectURL(f);img.style.display='block';upd();});
-    [pages,name,age].forEach(function(el){el.addEventListener('input',upd);});
+    var name=document.getElementById('czName'),age=document.getElementById('czAge');
+        [pages,name,age].forEach(function(el){el.addEventListener('input',upd);});
     var PRICING={'صفحات تلوين':{base:149,extra:5},'قصة باسم وصورة طفلي':{base:279,extra:8},'قصة وصفحات تلوين مع بعض':{base:329,extra:10}};
     var pdf=document.getElementById('czPdf'),second=document.getElementById('czSecond');
     [pdf,second].forEach(function(el){el.addEventListener('change',upd);});
@@ -154,6 +164,12 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
       document.getElementById('czSecondWrap').style.display=isCombo?'block':'none';
       if(isCombo&&second.checked){total=total*2-99-(pdf.checked?50:0);addons.push('نسخة تانية من نفس الكتاب (خصم 99 ج.م)');}
       document.getElementById('czTotal').textContent=total+' ج.م شامل الشحن';
+      var vis=document.getElementById('czPagesVisual');vis.innerHTML='';
+      for(var i=0;i<n;i++){var pg=document.createElement('div');pg.className='czPage';pg.style.transform='translateX('+(i*1.6)+'px)';pg.style.zIndex=String(2-i);vis.appendChild(pg);}
+      document.getElementById('czCover').style.transform='translateX('+(n*1.6+4)+'px)';
+      document.getElementById('czCoverTitle').textContent=cat();
+      document.getElementById('czCoverName').textContent=name.value.trim()?('بطولة '+name.value.trim()):'بطل القصة';
+      document.getElementById('czCoverPages').textContent=n+' صفحة · '+type();
       document.getElementById('czBreak').textContent=breakTxt+(addons.length?' · '+addons.join(' · '):'');
       var lines=['عايز أصمم قصة لطفلي من متجر حكايات فلفل:','نوع القصة: '+cat(),'شكل الكتاب: '+type(),'عدد الصفحات: '+pages.value];
       if(name.value.trim())lines.push('اسم طفلي: '+name.value.trim());
@@ -161,7 +177,7 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
       lines.push('الحساب: '+breakTxt);
       if(addons.length)lines.push('إضافات: '+addons.join('، '));
       lines.push('الإجمالي: '+total+' ج.م شامل الشحن');
-      lines.push(photo.files.length?'هبعت صورة طفلي هنا في المحادثة':'من غير صورة');
+      lines.push('هبعت صورة طفلي هنا في المحادثة');
       lines.push('عارف إن الدفع مسبق قبل التجهيز، وإن معاينة PDF هتوصلني قبل الطباعة.');
       document.getElementById('czSend').href='https://wa.me/201552316270?text='+encodeURIComponent(lines.join('\n'));}
     upd();
