@@ -154,6 +154,7 @@ footer{padding:26px 0 30px;text-align:center;font-size:12px;opacity:.6}
     var name=document.getElementById('czName'),age=document.getElementById('czAge');
         [pages,name,age].forEach(function(el){el.addEventListener('input',upd);});
     var PRICING={'صفحات تلوين':{base:149,extra:5},'قصة باسم وصورة طفلي':{base:279,extra:8},'قصة وصفحات تلوين مع بعض':{base:329,extra:10}};
+    fetch('prices.json').then(function(r){return r.json();}).then(function(d){var c=d.custom;PRICING['صفحات تلوين']={base:c.coloring.base,extra:c.coloring.extra_page};PRICING['قصة باسم وصورة طفلي']={base:c.story.base,extra:c.story.extra_page};PRICING['قصة وصفحات تلوين مع بعض']={base:c.combo.base,extra:c.combo.extra_page};upd();}).catch(function(){});
     var pdf=document.getElementById('czPdf'),second=document.getElementById('czSecond');
     [pdf,second].forEach(function(el){el.addEventListener('change',upd);});
     function upd(){out.textContent=pages.value;

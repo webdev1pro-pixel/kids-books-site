@@ -1,0 +1,13 @@
+{
+  "books": {"mazen": 175, "guardian": 175, "koshari": 175},
+  "shipping": 45,
+  "free_shipping_from_books": 2,
+  "made_to_order": {"hero_book": 449, "two_copies": 799, "book_pdf": 499, "coloring_story": 175},
+  "custom": {
+    "min_pages": 8, "max_pages": 25,
+    "coloring": {"base": 149, "extra_page": 5},
+    "story": {"base": 279, "extra_page": 8},
+    "combo": {"base": 329, "extra_page": 10},
+    "pdf_addon": 50, "second_copy_discount": 99
+  }
+}
